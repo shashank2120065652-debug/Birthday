@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Happy Birthday My Friend — Open the Letter!</title>
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --accent:#ff6b6b; --paper:#fffaf0; --text:#0b1220;
+      --glass: rgba(255,255,255,0.04);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;color:var(--paper);background:radial-gradient(circle at 10% 10%, #14202b 0%, #07101a 50%, #000812 100%);}
+
+    .stage{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px}
+    .card{width:920px;max-width:96vw;background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));border-radius:14px;padding:28px;box-shadow:0 10px 30px rgba(2,6,23,0.7);backdrop-filter: blur(6px);border:1px solid rgba(255,255,255,0.04)}
+
+    header{display:flex;align-items:center;gap:18px}
+    .avatar{width:72px;height:72px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#ffd166);display:flex;align-items:center;justify-content:center;font-weight:700;color:#0b1220;box-shadow:0 6px 18px rgba(255,107,107,0.15)}
+    h1{margin:0;font-size:1.6rem}
+    p.sub{margin:4px 0 0;color:rgba(255,255,255,0.72)}
+
+    .main{display:flex;gap:28px;margin-top:22px;align-items:center}
+    .envelope-wrap{flex:0 0 420px;display:flex;align-items:center;justify-content:center}
+    .envelope{width:360px;height:220px;position:relative;perspective:900px;cursor:pointer}
+
+    .body{position:absolute;left:0;right:0;top:40px;bottom:20px;background:linear-gradient(180deg,#ffeedd,#fff6ea);border-radius:6px;border:1px solid rgba(11,18,32,0.06);box-shadow:0 10px 25px rgba(2,6,23,0.25);overflow:hidden;display:flex;align-items:flex-start;justify-content:center}
+
+    .flap{position:absolute;left:0;right:0;top:0;height:120px;background:linear-gradient(180deg,#ffd6c2,#ffbba3);transform-origin:top center;border-radius:8px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px rgba(2,6,23,0.25);transition:transform 700ms cubic-bezier(.22,.9,.39,1)}
+    .envelope.open .flap{transform:rotateX(180deg) translateY(-30px)}
+
+    .seal{position:absolute;left:50%;top:86px;transform:translateX(-50%);width:72px;height:72px;border-radius:999px;background:radial-gradient(circle at 30% 20%, #ffecdf, #ffb3a7);box-shadow:0 6px 20px rgba(255,107,107,0.18);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--text);z-index:6}
+
+    .letter{width:90%;max-width:320px;height:auto;min-height:380px;position:absolute;left:50%;transform:translateX(-50%) translateY(18px);top:-210px;background:var(--paper);color:var(--text);padding:22px;border-radius:8px;border:1px solid rgba(11,18,32,0.04);box-shadow:0 20px 40px rgba(2,6,23,0.45);transition:transform 700ms cubic-bezier(.22,.9,.39,1),opacity 400ms;opacity:0;pointer-events:none;overflow-y:auto;max-height:420px}
+    .envelope.open .letter{transform:translateX(-50%) translateY(-80px);opacity:1;pointer-events:auto}
+
+    .letter h2{margin:0 0 8px;font-size:1.15rem}
+    .letter p{margin:6px 0 10px;color:#222;line-height:1.4;white-space:pre-line}
+    .letter img{width:100%;border-radius:10px;margin-bottom:10px}
+
+    .controls{margin-top:18px;display:flex;gap:12px}
+    .btn{padding:10px 14px;border-radius:10px;background:var(--glass);border:1px solid rgba(255,255,255,0.03);cursor:pointer;color:var(--paper)}
+
+    .right{flex:1;color:rgba(255,255,255,0.92)}
+    .wish{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:10px;border:1px solid rgba(255,255,255,0.025)}
+    .wish h3{margin:0 0 6px}
+    .wish p{margin:0;color:rgba(255,255,255,0.86)}
+
+    .confetti{position:absolute;left:0;right:0;top:0;height:8px;pointer-events:none}
+    .confetti i{position:absolute;top:0;width:10px;height:16px;opacity:0;transform-origin:center;animation:fall 2500ms linear infinite}
+    @keyframes fall{0%{transform:translateY(-40px) rotate(0deg);opacity:1}100%{transform:translateY(420px) rotate(720deg);opacity:0}}
+
+    .footer{margin-top:18px;color:rgba(255,255,255,0.55);font-size:0.92rem}
+
+    @media (max-width:860px){.main{flex-direction:column}.envelope-wrap{margin-bottom:16px}}
+  </style>
+</head>
+<body>
+  <div class="confetti" aria-hidden="true"></div>
+  <div class="stage">
+    <div class="card" role="region" aria-label="Birthday card">
+      <header>
+        
+        <div>
+          <h1>Happy Birthday, <span id="friendName">Friend Name</span> 🎉</h1>
+          <p class="sub">Click the envelope to open your letter — a little surprise inside.</p>
+        </div>
+      </header>
+
+      <div class="main">
+        <div class="envelope-wrap">
+          <div class="envelope" id="envelope" role="button" tabindex="0" aria-pressed="false" aria-label="Open envelope">
+            <div class="flap"></div>
+            <div class="seal">❤</div>
+            <div class="body"></div>
+
+            <div class="letter">
+              <img id="photo" src="0a56f04731acf414bffb3b8424e17137.jpg" alt="Our Photo" />
+              <h2>Dear Friend,,</h2>
+              <p>A very Happy Birthday, FriendName! 🎉💫
+
+You deserve all the happiness in this world. I always wish to see that beautiful smile of yours — the one that makes everything around you feel brighter. Never let that smile fade, because it truly has the power to make hearts happy.
+
+No matter what happens, I’ll always be there for you — as your biggest supporter.
+You’ve always been special — your kindness, your energy, your laughter — everything about you is pure and genuine. On this birthday, I just want to remind you how much you mean to me and how proud I am to call you my best friend.
+
+Keep chasing your dreams, keep smiling like you always do, and never stop believing in yourself — because you are meant to shine, Myfriend ✨
+
+Once again, Happy Birthday, my dearest friend! ❤
+May your year ahead be full of love, laughter, and unforgettable moments.
+
+With all m y support and love,
+
+– U R Name</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="right">
+          <div class="wish">
+            <h3>Birthday Wishes</h3>
+            <p id="wishText">May your birthday be as special as you are, Jathree! Celebrate big, laugh often, and keep being the incredible person you are!</p>
+          </div>
+
+          
+
+          <div class="footer">Click the envelope to open your letter 🎁</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const confetti = document.querySelector('.confetti');
+    const colors = ['#ff6b6b','#ffd166','#6bcB77','#8ec5ff','#c39eff'];
+    for(let i=0;i<30;i++){
+      const el = document.createElement('i');
+      el.style.left = Math.floor(Math.random()*100) + '%';
+      el.style.background = colors[i%colors.length];
+      el.style.animationDelay = (Math.random()*2000) + 'ms';
+      el.style.width = Math.floor(6 + Math.random()*12) + 'px';
+      el.style.height = Math.floor(10 + Math.random()*22) + 'px';
+      el.style.opacity = 0.9;
+      confetti.appendChild(el);
+    }
+
+    const envelope = document.getElementById('envelope');
+    const downloadBtn = document.getElementById('downloadBtn');
+
+    function toggleOpen(){
+      const isOpen = envelope.classList.toggle('open');
+      envelope.setAttribute('aria-pressed', isOpen ? 'true' : 'false');
+      if(isOpen){burst();}
+    }
+
+    envelope.addEventListener('click', toggleOpen);
+    envelope.addEventListener('keydown', (e)=>{ if(e.key==='Enter'||e.key===' ') toggleOpen(); });
+
+    function burst(){
+      const clone = confetti.cloneNode(true);
+      clone.style.pointerEvents = 'none';
+      document.body.appendChild(clone);
+      setTimeout(()=>clone.remove(),2600);
+    }
+
+    downloadBtn.addEventListener('click', ()=>{
+      const wasOpen = envelope.classList.contains('open');
+      if(!wasOpen) envelope.classList.add('open');
+      setTimeout(()=>{
+        window.print();
+        if(!wasOpen) envelope.classList.remove('open');
+      },600);
+    });
+
+    document.addEventListener('click', (e)=>{
+      if(!envelope.contains(e.target) && envelope.classList.contains('open')){
+        envelope.classList.remove('open');
+      }
+    });
+  </script>
+</body>
+</html>
